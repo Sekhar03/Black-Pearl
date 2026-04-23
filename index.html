@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Pearl — Fleet Command</title>
+    <meta name="author" content="Sekhar">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=Metrophobic&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0f172a;
+            --gold: #fbbf24;
+            --border: rgba(251, 191, 36, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Metrophobic', sans-serif;
+            background-image: radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.5) 0%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem; margin-bottom: 4rem;
+            display: flex; justify-content: space-between; align-items: flex-end;
+        }
+        h1 { font-family: 'Crimson Pro', serif; font-size: 3rem; color: var(--gold); letter-spacing: 0.05em; text-transform: uppercase; }
+        
+        .fleet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .ship-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem; padding: 2rem;
+            position: relative; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ship-card:hover { background: rgba(251, 191, 36, 0.05); transform: translateY(-5px); border-color: var(--gold); }
+        .ship-card::after {
+            content: '⚓'; position: absolute; right: -10px; bottom: -10px;
+            font-size: 5rem; opacity: 0.03; transform: rotate(-20deg);
+            transition: transform 1s ease-in-out;
+        }
+        .ship-card:hover::after { transform: rotate(10deg) scale(1.2); opacity: 0.08; }
+        .ship-name { font-family: 'Crimson Pro', serif; font-size: 1.5rem; color: #fff; margin-bottom: 0.5rem; font-style: italic; }
+        .voyage { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; margin-bottom: 1.5rem; }
+        
+        .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 1rem; position: relative; }
+        .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; box-shadow: 0 0 10px var(--gold); }
+        
+        .stat-row { display: flex; justify-content: space-between; font-size: 0.85rem; opacity: 0.8; }
+    </style>
+  <link rel='stylesheet' href='styles.css' />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>The Black Pearl</h1>
+                <p style="opacity: 0.5; font-style: italic;">Logistics at the speed of current.</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 0.75rem; letter-spacing: 0.2em; opacity: 0.5;">FLEET_STATUS</div>
+                <div style="font-size: 1.5rem; color: var(--gold); font-weight: 700;">EXCELLENT</div>
+                <div style="font-size: 0.6rem; letter-spacing: 0.2rem; opacity: 0.3; margin-top: 0.5rem;">COMMANDED BY SEKHAR</div>
+            </div>
+        </header>
+
+        <div class="fleet-grid">
+            <div class="ship-card">
+                <div class="ship-name">Queen Anne's Revenge</div>
+                <div class="voyage">Tortuga ➔ Port Royal</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                <div class="stat-row">
+                    <span>Eta: 2 Days</span>
+                    <span>Cargo: High</span>
+                </div>
+            </div>
+            <div class="ship-card">
+                <div class="ship-name">The Flying Dutchman</div>
+                <div class="voyage">Amsterdam ➔ Nassau</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 15%;"></div></div>
+                <div class="stat-row">
+                    <span>Eta: 12 Days</span>
+                    <span>Cargo: Maximum</span>
+                </div>
+            </div>
+            <div class="ship-card">
+                <div class="ship-name">Interceptor</div>
+                <div class="voyage">Singapore ➔ London</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+                <div class="stat-row">
+                    <span>Eta: 4 Hours</span>
+                    <span>Cargo: Light</span>
+                </div>
+            </div>
+        </div>
+    </div>
+  <script src='app.js'></script>
+</body>
+</html>
+

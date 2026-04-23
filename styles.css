@@ -1,0 +1,11 @@
+﻿:root { --bg:#f7f9fc; --card:#ffffff; --text:#1f2937; --accent:#2563eb; --border:#dbe3f0; }
+body.dark { --bg:#0f172a; --card:#111827; --text:#e5e7eb; --accent:#60a5fa; --border:#1f2937; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Arial, sans-serif; background:var(--bg); color:var(--text); }
+.agent-enhance { width:min(980px,92vw); margin:1rem auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+.agent-enhance h2 { margin-top:0; }
+.agent-controls { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.75rem; }
+.agent-controls input, .agent-controls button { padding:.5rem .7rem; border:1px solid var(--border); border-radius:8px; }
+.agent-controls button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
+.agent-list { margin:0; padding-left:1.1rem; }
+.agent-list li { margin:.35rem 0; }
